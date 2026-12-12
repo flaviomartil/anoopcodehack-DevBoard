@@ -424,12 +424,20 @@ const TaskModal = ({
     const handleKey = (e) => {
       if (e.key === "Escape") {
         handleClose();
+      } else if (
+        (e.ctrlKey || e.metaKey) &&
+        e.key === "Enter" &&
+        form.title.trim() &&
+        !loading
+      ) {
+        e.preventDefault();
+        handleSave();
       }
     };
 
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [handleClose]);
+  }, [handleClose, form.title, loading]);
 
   useEffect(() => {
     const handlePriorityShortcut = (event) => {
