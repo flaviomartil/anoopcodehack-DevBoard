@@ -10,6 +10,7 @@ import {
   ChevronRightIcon,
   BanIcon,
   AlertTriangleIcon,
+  XIcon,
 } from "../common/Icons";
 import confetti from "canvas-confetti";
 import { toast } from "react-toastify";
@@ -48,6 +49,7 @@ const Column = ({
   tasks,
   onSelectTask,
   onAddTask,
+  onRemoveColumn,
   isActive,
   columns = [],
 }) => {
@@ -498,6 +500,19 @@ const Column = ({
             >
               <PlusIcon className="w-3.5 h-3.5" />
             </button>
+
+            {!["backlog", "inprogress", "review", "done"].includes(columnId) &&
+              tasks.length === 0 &&
+              columnCount === 0 && (
+                <button
+                  type="button"
+                  onClick={() => onRemoveColumn?.(columnId)}
+                  title={`Remove ${config.label} column`}
+                  className="p-1 text-zinc-400 hover:text-rose-600 hover:bg-rose-50 rounded transition"
+                >
+                  <XIcon className="w-3.5 h-3.5" />
+                </button>
+              )}
           </div>
         )}
       </div>

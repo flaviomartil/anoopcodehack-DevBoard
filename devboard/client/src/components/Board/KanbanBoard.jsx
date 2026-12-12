@@ -246,6 +246,11 @@ const KanbanBoard = ({
     setModalOpen(true);
   };
 
+  const handleRemoveColumn = (colId) => {
+    if (COLUMNS.includes(colId)) return;
+    setColumns((prev) => prev.filter((c) => c !== colId));
+  };
+
   const handleSubmit = () => {
     if (!columnName.trim()) return;
     setColumns((prev) => [...prev, columnName.trim().toLowerCase()]);
@@ -363,6 +368,7 @@ const KanbanBoard = ({
                   tasks={getTasksByStatus(col)}
                   onSelectTask={onSelectTask}
                   onAddTask={handleAddTask}
+                  onRemoveColumn={handleRemoveColumn}
                   isActive={columns.indexOf(col) === activeCol}
                   columns={columns}
                 />
